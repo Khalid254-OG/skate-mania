@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programs - Skate Mania</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Beast Mode Overrides for Programs */
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .program-card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.05), rgba(255,255,255,0.15));
+      border-radius: 20px;
+      padding: 30px 20px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.2);
+      transition: all 0.4s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .program-card:hover {
+      transform: translateY(-15px) rotate(-1deg);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.25));
+    }
+
+    .program-card i {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      color: var(--accent);
+      transition: all 0.3s ease;
+    }
+
+    .program-card:hover i {
+      transform: scale(1.3) rotate(10deg);
+    }
+
+    .program-tabs {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .program-tab {
+      padding: 10px 25px;
+      border-radius: 50px;
+      background: rgba(255,255,255,0.1);
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+
+    .program-tab.active {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    }
+
+    .programs-section {
+      display: none;
+    }
+
+    .programs-section.active {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(to right, var(--skyblue), var(--red));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .cta h2 {
+      font-size: 3rem;
+    }
+
+    @media(max-width:768px){
+      .program-tabs {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="Skate Mania Logo" style="height:40px;">
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="programs.html" class="active">Programs</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="menu-toggle" id="menu-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-slideshow">
+      <img src="images/hero1.jpg" alt="Skating Program" class="active">
+      <img src="images/hero2.jpg" alt="Skating Program">
+      <img src="images/hero3.jpg" alt="Skating Program">
+      <img src="images/hero4.jpg" alt="Skating Program">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">Skate <span>Mania</span> Programs</h1>
+      <p class="hero-subtitle">Interactive skating programs for kids aged 3–14. Fun, learning, and competition training all in one place!</p>
+      <a href="contact.html" class="btn">Enroll Now</a>
+    </div>
+  </section>
+
+  <!-- Program Tabs -->
+  <section class="container">
+    <div class="program-tabs">
+      <div class="program-tab active" data-target="age1">Ages 3-5</div>
+      <div class="program-tab" data-target="age2">Ages 6-10</div>
+      <div class="program-tab" data-target="age3">Ages 11-14</div>
+    </div>
+
+    <!-- Programs Sections -->
+    <div class="programs-section age1 active">
+      <div class="program-card">
+        <i class="fas fa-baby"></i>
+        <h3>Mini Skaters</h3>
+        <p>Intro to skating with fun games. Focus on balance, coordination, and confidence-building.</p>
+        <a href="contact.html" class="btn">Join Now</a>
+      </div>
+      <div class="program-card">
+        <i class="fas fa-star"></i>
+        <h3>Fun Wheels</h3>
+        <p>Weekly playful sessions with music and exercises to develop basic skating skills.</p>
+        <a href="contact.html" class="btn">Join Now</a>
+      </div>
+    </div>
+
+    <div class="programs-section age2">
+      <div class="program-card">
+        <i class="fas fa-medal"></i>
+        <h3>Intermediate Skills</h3>
+        <p>Learn turns, stops, and basic tricks. Focus on safety, speed, and confidence.</p>
+        <a href="contact.html" class="btn">Join Now</a>
+      </div>
+      <div class="program-card">
+        <i class="fas fa-trophy"></i>
+        <h3>Performance Club</h3>
+        <p>Prepare for competitions and showcases. Learn choreography, spins, and advanced moves.</p>
+        <a href="contact.html" class="btn">Join Now</a>
+      </div>
+    </div>
+
+    <div class="programs-section age3">
+      <div class="program-card">
+        <i class="fas fa-running"></i>
+        <h3>Advanced Training</h3>
+        <p>High-level skills, tricks, and routines. Focused on speed, technique, and competition readiness.</p>
+        <a href="contact.html" class="btn">Join Now</a>
+      </div>
+      <div class="program-card">
+        <i class="fas fa-chess"></i>
+        <h3>Strategy & Performance</h3>
+        <p>Advanced strategy for competitions, performance optimization, and mental focus training.</p>
+        <a href="contact.html" class="btn">Join Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="cta">
+    <div class="container">
+      <h2>Take Your Skating to the Next Level!</h2>
+      <a href="contact.html" class="btn">Enroll Today</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3>Skate Mania</h3>
+          <p>Professional coaching, fun programs, and competitive opportunities for kids and teens.</p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="programs.html">Programs</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Contact Us</h3>
+          <ul>
+            <li><i class="fas fa-map-marker-alt"></i> 123 Skate Street, City, State</li>
+            <li><i class="fas fa-phone"></i> +254 792 930 683</li>
+            <li><i class="fas fa-envelope"></i> khalidawath04@gmail.com</li>
+            <li><i class="fas fa-clock"></i> Mon-Fri: 9AM-8PM, Sat-Sun: 10AM-6PM</li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Newsletter</h3>
+          <p>Subscribe for updates on programs, events, and skating tips.</p>
+          <form>
+            <input type="email" placeholder="Your Email" style="padding: 10px; width: 100%; margin-bottom: 10px; border-radius: 5px; border: none;">
+            <button type="submit" class="btn" style="width: 100%;">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>&copy; 2025 Skate Mania. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Hero slideshow
+    const heroImages = document.querySelectorAll('.hero-slideshow img');
+    let currentImage = 0;
+    setInterval(() => {
+      heroImages[currentImage].classList.remove('active');
+      currentImage = (currentImage + 1) % heroImages.length;
+      heroImages[currentImage].classList.add('active');
+    }, 5000);
+
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('active');
+      navLinks.classList.toggle('active');
+    });
+
+    // Program tabs functionality
+    const tabs = document.querySelectorAll('.program-tab');
+    const sections = document.querySelectorAll('.programs-section');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const target = tab.getAttribute('data-target');
+        sections.forEach(sec => sec.classList.remove('active'));
+        document.querySelector(`.programs-section.${target}`).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
